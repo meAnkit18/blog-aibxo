@@ -5,3 +5,5 @@ Public Next.js site for blog.aibxo.com. Run npm ci, npm run lint, and npm run bu
 The existing aiBXO admin dashboard manages drafts, covers, and publication. MongoDB and Cloudinary credentials belong in the Render API environment. Keep local values in the ignored .env file and exclude them from Vercel uploads.
 
 See design.md for the editorial layout.
+
+The footer links to About, Contact, Disclaimer, and Privacy. Editorial feedback uses the public repository issue tracker.

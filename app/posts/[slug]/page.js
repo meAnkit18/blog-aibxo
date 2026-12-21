@@ -28,7 +28,9 @@ function Article({ post, slug }) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
-    author: post.authorName ? { "@type": "Person", name: post.authorName } : undefined,
+    author: post.authorName === "aiBXO Editorial"
+      ? { "@type": "Organization", name: post.authorName, url: "https://blog.aibxo.com/about" }
+      : post.authorName ? { "@type": "Person", name: post.authorName } : undefined,
     image: post.coverImage ? coverUrl(post.coverImage) : undefined,
     mainEntityOfPage: `https://blog.aibxo.com/posts/${slug}`,
   };

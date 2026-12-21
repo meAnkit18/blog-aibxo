@@ -1,7 +1,7 @@
 import { Newsreader, Inter, IBM_Plex_Mono, Mogra } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import Image from "next/image";
+import AibxoMark from "./AibxoMark";
 import "./newsroom.css";
 
 const serif = Newsreader({
@@ -49,7 +49,7 @@ export default function RootLayout({ children }) {
         <header className="news-header">
           <div className="container news-nav">
             <Link href="/" className="news-brand" aria-label="aiBXO Blog home">
-              <Image src="/aibxo-mark.svg" alt="" width={32} height={32} />
+              <AibxoMark size={52} />
               <span>aiBXO</span>
             </Link>
             <nav aria-label="Main navigation">
@@ -60,9 +60,18 @@ export default function RootLayout({ children }) {
         </header>
         {children}
         <footer className="news-footer">
-          <div className="container news-nav">
-            <Link href="/">aiBXO Blog</Link>
-            <a href="https://aibxo.com">aiBXO Lab ↗</a>
+          <div className="container news-footer-inner">
+            <Link href="/" className="news-brand" aria-label="aiBXO Blog home">
+              <AibxoMark size={44} />
+              <span>aiBXO</span>
+            </Link>
+            <nav aria-label="Footer navigation">
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/disclaimer">Disclaimer</Link>
+              <Link href="/privacy">Privacy</Link>
+              <a href="https://www.aibxo.com">aiBXO Lab</a>
+            </nav>
           </div>
         </footer>
       </body>
