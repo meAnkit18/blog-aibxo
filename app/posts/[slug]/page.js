@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPost, formatDate, coverUrl } from "../../lib/blog";
 import styles from "../../blog/page.module.css";
@@ -18,15 +17,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-/**
- * Article body. Runs inside <Suspense> (see BlogReader) so `params` +
- * API data resolve per request while the shell prerenders.
- */
-async function Article({ params }) {
-  const { slug } = await params;
-  const post = await getPost(slug);
-  if (!post) notFound();
-
+function Article({ post, slug }) {
   const meta = [post.publishedAt ? formatDate(post.publishedAt) : null, post.readingMinutes ? `${post.readingMinutes} min read` : null, post.views != null ? `${post.views} reads` : null]
     .filter(Boolean)
     .join(" · ");
@@ -67,14 +58,15 @@ async function Article({ params }) {
   );
 }
 
-/** /blog/[slug] — public reader. Shell prerenders, article streams. */
-export default function BlogReader({ params }) {
+export default async function BlogReader({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) notFound();
+
   return (
     <main className={styles.wrap}>
       <div className="container">
-        <Suspense fallback={<p className={styles.muted}>Loading post…</p>}>
-          <Article params={params} />
-        </Suspense>
+        <Article post={post} slug={slug} />
       </div>
     </main>
   );

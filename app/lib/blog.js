@@ -41,17 +41,13 @@ export async function getPosts({ page = 1, limit = 9, q = "", tag = "", sort = "
  * Returns the post object or `null` when missing / API unreachable.
  */
 export async function getPost(slug) {
-  try {
-    const res = await fetch(`${API_BASE}/api/v1/blog/${encodeURIComponent(slug)}`, {
-      next: { revalidate: 60 },
-    });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error("Publishing API unavailable");
-    const data = await res.json();
-    return data.post ?? null;
-  } catch (error) {
-    throw new Error("Unable to load article", { cause: error });
-  }
+  const res = await fetch(`${API_BASE}/api/v1/blog/${encodeURIComponent(slug)}`, {
+    next: { revalidate: 60 },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Publishing API unavailable");
+  const data = await res.json();
+  return data.post ?? null;
 }
 
 export function formatDate(value) {
