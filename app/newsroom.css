@@ -34,11 +34,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   grid-template-areas: "art meta" "art copy";
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto 1fr;
   gap: 0 clamp(24px, 5vw, 78px);
   align-items: start;
 }
-.news-lead-grid[data-count="1"] .news-story-meta { grid-area: meta; align-self: end; }
+.news-lead-grid[data-count="1"] .news-story-meta { grid-area: meta; align-self: start; }
 .news-lead-grid[data-count="1"] .news-story-art { grid-area: art; }
 .news-lead-grid[data-count="1"] .news-story-copy { grid-area: copy; }
 .news-story-art { display: block; margin: 0 0 14px; }
