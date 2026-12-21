@@ -11,17 +11,21 @@ export async function generateMetadata({ searchParams }) {
 function Post({ post, featured = false }) {
   return (
     <article className={featured ? "news-feature" : "news-item"}>
-      {featured && post.coverImage && (
-        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true">
-          <Image src={coverUrl(post.coverImage)} alt="" width={960} height={540} priority />
+      <div className="news-story-meta">
+        <p className="news-meta">
+          {post.tags?.[0] && <Link href={`/?tag=${encodeURIComponent(post.tags[0])}`}>{post.tags[0]}</Link>}
+          {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
+        </p>
+      </div>
+      {post.coverImage && (
+        <Link className="news-story-art" href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true">
+          <Image src={coverUrl(post.coverImage)} alt="" width={960} height={540} priority={featured} />
         </Link>
       )}
-      <p className="news-meta">
-        {post.tags?.[0] && <Link href={`/?tag=${encodeURIComponent(post.tags[0])}`}>{post.tags[0]}</Link>}
-        {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
-      </p>
-      <h3><Link href={`/posts/${post.slug}`}>{post.title}</Link></h3>
-      {post.excerpt && <p className="news-summary">{post.excerpt}</p>}
+      <div className="news-story-copy">
+        <h3><Link href={`/posts/${post.slug}`}>{post.title}</Link></h3>
+        {post.excerpt && <p className="news-summary">{post.excerpt}</p>}
+      </div>
     </article>
   );
 }
@@ -36,6 +40,8 @@ export default async function Newsroom({ searchParams }) {
   const posts = data?.posts ?? [];
   const showLead = page === 1 && !q && !tag && posts.length > 0;
   const archive = showLead ? posts.slice(5) : posts;
+  const left = [posts[1], posts[3]].filter(Boolean);
+  const right = [posts[2], posts[4]].filter(Boolean);
 
   function pageUrl(nextPage) {
     const query = new URLSearchParams();
@@ -47,14 +53,20 @@ export default async function Newsroom({ searchParams }) {
 
   return (
     <main className="container newsroom">
-      <h1>Blog</h1>
-      <p className="lede">Open-source AI, developer tools, and notes from the aiBXO lab.</p>
+      <div className="news-intro">
+        <h1>aiBXO Blog</h1>
+        <p className="lede">Open-source AI, developer tools, and notes from the aiBXO lab.</p>
+      </div>
       {showLead && (
-        <section className="news-lead">
-          <h2>Latest posts</h2>
-          <div className="news-lead-grid">
+        <section className="news-lead" aria-labelledby="latest-posts">
+          <div className="news-lead-head">
+            <h2 id="latest-posts">Latest posts</h2>
+            <Link href="#archive">Search the archive ↓</Link>
+          </div>
+          <div className="news-lead-grid" data-count={Math.min(posts.length, 5)}>
             <Post post={posts[0]} featured />
-            {posts.length > 1 && <div className="news-list">{posts.slice(1, 5).map((post) => <Post key={post.id} post={post} />)}</div>}
+            {left.length > 0 && <div className="news-list news-list-left">{left.map((post) => <Post key={post.id} post={post} />)}</div>}
+            {right.length > 0 && <div className="news-list news-list-right">{right.map((post) => <Post key={post.id} post={post} />)}</div>}
           </div>
         </section>
       )}

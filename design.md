@@ -15,3 +15,5 @@ Use a focused reading column, with room for code samples and repo screenshots. S
 ## Publishing
 
 Publish through the existing aiBXO dashboard. The public Next.js app reads published posts from the Render API. Blog-specific MongoDB and Cloudinary credentials belong on the API server during deployment. Local credentials are in the ignored .env file and must stay out of the public frontend.
+
+The newest story leads. The next four posts fill two side columns on wide screens, with the lead first on smaller screens. The layout adapts to one or two published posts.
