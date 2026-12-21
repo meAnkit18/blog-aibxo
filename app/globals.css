@@ -1,0 +1,280 @@
+/* aiBXO — global tokens + base. Mirrors design.md §2 + §12.
+   Strict black & white: no hue anywhere, only black/white/neutral gray. */
+
+:root {
+  /* surfaces (§2) — white only, never cream */
+  --paper: #ffffff;
+  --paper-2: #f4f4f4;
+  --paper-3: #e9e9e9;
+  --card: #ffffff;
+  --dark: #0a0a0a;
+  --dark-2: #1a1a1a;
+
+  /* text (§2) */
+  --ink: #0a0a0a;
+  --ink-2: #232323;
+  --muted: #6e6e6e;
+  --faint: #a3a3a3;
+
+  /* lines (§2) */
+  --line: #e4e4e4;
+  --line-dark: #2b2b2b;
+
+  /* no accent color in this system — interactive states use
+     ink black, underline, or opacity. Never add a hue. */
+
+  /* status (§2) — black, never green */
+  --success: #0a0a0a;
+
+  /* type (§12.1) — next/font overrides these via <html> classes */
+  --font-serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", sfmono-regular, menlo, monospace;
+  --font-display: "Mogra", system-ui, cursive;
+
+  /* scale (§12.2) */
+  --h1: clamp(42px, 6vw, 80px);
+  --h2: clamp(32px, 3.6vw, 52px);
+  --h3: clamp(24px, 2.4vw, 32px);
+  --lede: clamp(17px, 1.6vw, 20px);
+
+  /* shape + layout (§2/§4) */
+  --radius: 16px;
+  --radius-lg: 20px;
+  --pill: 999px;
+  --container: 1240px;
+  --section-y: 130px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* type scale (§12.2–12.3) */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--h1);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--h2);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--h3);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 em,
+h2 em {
+  font-style: italic;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* layout primitives (§4/§13.2) */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: 40px;
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow.center {
+  justify-content: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+.lede {
+  font-size: var(--lede);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+.text-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+.text-link.arrow::after {
+  content: " →";
+}
+
+/* buttons (§5.2) — one primary per section max. No accent button exists. */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  border-radius: var(--pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-primary {
+  background: var(--dark);
+  color: #fff;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: #2e2e2e;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 13px 27px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-sm {
+  font-size: 14.5px;
+  padding: 10px 20px;
+}
+
+/* scroll reveal (§7) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .section {
+    padding-block: 76px;
+  }
+}

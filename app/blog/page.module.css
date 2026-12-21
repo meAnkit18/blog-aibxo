@@ -1,0 +1,245 @@
+/* /blog index + /blog/[slug] reader — reuses the homepage card tokens. */
+
+.wrap {
+  padding: 48px 0 130px;
+}
+
+.wrap h1 {
+  max-width: 22ch;
+  margin-bottom: 16px;
+}
+
+.wrap > div > .lede,
+.wrap .lede {
+  margin-bottom: 32px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 32px;
+}
+
+.input,
+.inputSm {
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--paper);
+  padding: 10px 18px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.inputSm {
+  width: 150px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cardTag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.cardTitle {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.cardTitle a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardTitle a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cardCopy {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0 0 6px;
+}
+
+.note,
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty p:first-child {
+  color: var(--ink);
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* reader */
+.article {
+  max-width: 760px;
+}
+
+.article h1 {
+  margin-bottom: 12px;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.cover {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0 0 32px;
+  background: var(--paper-3);
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.body h1,
+.body h2,
+.body h3 {
+  color: var(--ink);
+  margin: 1.4em 0 0.5em;
+}
+
+.body h1 { font-size: 32px; }
+.body h2 { font-size: 26px; }
+.body h3 { font-size: 21px; }
+
+.body p { margin: 1em 0; }
+.body ul, .body ol { padding-left: 1.4em; margin: 1em 0; }
+.body li { margin: 0.35em 0; }
+.body blockquote {
+  border-left: 2px solid var(--ink);
+  margin: 1.4em 0;
+  padding-left: 1em;
+  color: var(--muted);
+}
+.body pre {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13.5px;
+}
+.body code { font-family: var(--font-mono); font-size: 0.88em; }
+.body a { text-decoration: underline; text-underline-offset: 4px; }
+.body img { max-width: 100%; border-radius: 12px; margin: 1.4em 0; }
+.body hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  padding: 4px 12px;
+}
+
+.tag:hover { color: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 32px 0 76px; }
+  .grid { grid-template-columns: 1fr; }
+  .inputSm { flex: 1; width: auto; }
+}

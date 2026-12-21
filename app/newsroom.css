@@ -1,0 +1,30 @@
+.news-header { border-bottom: 1px solid var(--line); }
+.news-nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.news-nav nav, .news-brand { display: flex; align-items: center; gap: clamp(12px, 3vw, 30px); }
+.news-nav a, .news-meta a, .news-item a, .news-feature a { color: inherit; text-decoration: none; }
+.news-nav a:hover, .news-meta a:hover, .news-item a:hover, .news-feature a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.news-brand span { font-family: var(--font-display); font-size: 24px; }
+.news-brand img { background: var(--ink); border-radius: 8px; padding: 4px; }
+.newsroom { padding-block: clamp(45px, 8vw, 108px); }
+.newsroom h1 { margin: 0 0 12px; }
+.newsroom h2 { font-size: clamp(26px, 4vw, 40px); }
+.news-lead, .news-archive { margin-top: clamp(40px, 7vw, 84px); padding-top: 22px; border-top: 1px solid var(--line); }
+.news-lead-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 24px; }
+.news-feature img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.news-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 12px var(--font-mono); color: var(--muted); margin: 10px 0; }
+.news-feature h3 { font-size: clamp(32px, 4vw, 56px); }
+.news-item h3 { font-size: clamp(23px, 2.5vw, 30px); }
+.news-item { padding: 0 0 20px; min-width: 0; overflow-wrap: anywhere; }
+.news-list .news-item + .news-item { border-top: 1px solid var(--line); padding-top: 12px; }
+.news-summary { color: var(--ink-2); line-height: 1.65; margin: 10px 0 0; }
+.news-archive-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.news-archive-head form, .news-pagination { display: flex; gap: 8px; }
+.news-archive-head input, .news-archive-head button { min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.news-archive-head button { color: var(--paper); background: var(--ink); cursor: pointer; }
+.news-archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; }
+.news-archive-grid .news-item { border-top: 1px solid var(--line); padding-top: 12px; }
+.news-pagination { justify-content: space-between; padding-top: 18px; }
+.news-footer { border-top: 1px solid var(--line); background: var(--paper-2); }
+@media (max-width: 720px) {
+  .news-lead-grid, .news-archive-grid { grid-template-columns: 1fr; }
+}

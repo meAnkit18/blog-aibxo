@@ -1,0 +1,7 @@
+# aiBXO Blog
+
+Public Next.js site for blog.aibxo.com. Run npm ci, npm run lint, and npm run build from this folder. The site reads published articles from the aiBXO Render API. Set BLOG_API_URL server-side to use a different publishing API in development.
+
+The existing aiBXO admin dashboard manages drafts, covers, and publication. MongoDB and Cloudinary credentials belong in the Render API environment. Keep local values in the ignored .env file and exclude them from Vercel uploads.
+
+See design.md for the editorial layout.
