@@ -1,6 +1,6 @@
 # aiBXO Blog
 
-Use the aiBXO marketing site's monochrome palette, logo, serif headlines, and generous spacing. Keep the header compact and link readers back to the aiBXO lab.
+Use the aiBXO marketing site's monochrome interface palette, logo, serif headlines, and generous spacing. Article cover illustrations may use full color. Keep the header compact and link readers back to the aiBXO lab.
 
 ## Homepage
 

@@ -8,5 +8,6 @@ See design.md for the editorial layout.
 The homepage starts with Latest posts and has no introductory title block.
 Article pages generate heading anchors and an in-page outline from published H2/H3 content. Images are bounded to keep text accessible while reading.
 Article detail fetches are uncached so an archived post stops rendering immediately.
+Original full-color cover illustrations for the Skydive articles are stored as optimized WebP files in `public/images/`.
 
 The footer links to About, Contact, Disclaimer, and Privacy. Editorial feedback uses the public repository issue tracker.
