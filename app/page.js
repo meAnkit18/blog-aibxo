@@ -53,14 +53,10 @@ export default async function Newsroom({ searchParams }) {
 
   return (
     <main className="container newsroom">
-      <div className="news-intro">
-        <h1>aiBXO Blog</h1>
-        <p className="lede">Open-source AI, developer tools, and notes from the aiBXO lab.</p>
-      </div>
       {showLead && (
         <section className="news-lead" aria-labelledby="latest-posts">
           <div className="news-lead-head">
-            <h2 id="latest-posts">Latest posts</h2>
+            <h1 id="latest-posts">Latest posts</h1>
             <Link href="#archive">Search the archive ↓</Link>
           </div>
           <div className="news-lead-grid" data-count={Math.min(posts.length, 5)}>
@@ -72,7 +68,7 @@ export default async function Newsroom({ searchParams }) {
       )}
       <section id="archive" className="news-archive">
         <div className="news-archive-head">
-          <h2>{tag ? `Posts tagged ${tag}` : "Archive"}</h2>
+          {showLead ? <h2>{tag ? `Posts tagged ${tag}` : "Archive"}</h2> : <h1>{tag ? `Posts tagged ${tag}` : "Archive"}</h1>}
           <form action="/#archive" role="search">
             {tag && <input type="hidden" name="tag" value={tag} />}
             <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" defaultValue={q} />

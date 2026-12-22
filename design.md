@@ -4,6 +4,7 @@ Use the aiBXO marketing site's monochrome palette, logo, serif headlines, and ge
 
 ## Homepage
 
+- Start directly with Latest posts; omit the introductory blog title and tagline block.
 - Lead with one featured story and a chronological list of recent posts beside it. Stack the feature above the list on narrow screens.
 - Follow with topic navigation and a paginated archive. Keep cards readable without cover art.
 - Show dates and topics alongside headlines. Show summaries where they help readers pick an article.

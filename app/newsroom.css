@@ -9,14 +9,13 @@
 .news-brand { gap: 0; }
 .news-header .news-brand { color: var(--ink); }
 .newsroom { padding-block: clamp(45px, 8vw, 108px); }
-.newsroom h1 { margin: 0 0 12px; }
+.newsroom h1 { font-size: clamp(32px, 4vw, 48px); }
 .newsroom h2 { font-size: clamp(26px, 4vw, 40px); }
 .news-lead, .news-archive { margin-top: clamp(40px, 7vw, 84px); padding-top: 22px; border-top: 1px solid var(--line); }
 .newsroom.container { max-width: 1660px; }
 .newsroom.news-info { max-width: 740px; }
-.news-intro { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; }
-.news-intro .lede { margin: 0; }
 .news-lead-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.newsroom > .news-lead:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .news-lead-head a { font-size: .88rem; }
 .news-lead-grid {
   display: grid;
