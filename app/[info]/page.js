@@ -33,12 +33,13 @@ const pages = {
     ),
   },
   privacy: {
-    title: "Privacy on aiBXO Blog",
-    description: "How the public aiBXO Blog handles visits and editorial feedback.",
+    title: "Privacy on aiBXO",
+    description: "How the public aiBXO website and blog handle visits and editorial feedback.",
     body: (
       <>
-        <p>You can read this blog without creating an account. Hosting and network providers process request data to deliver and operate the site. The blog records aggregate article view counts through its publishing API.</p>
-        <p>If you follow a link to GitHub to send feedback, GitHub handles your use of that service and issues you submit are public. This notice covers the public blog. The aiBXO product and admin dashboard have separate sign-in flows.</p>
+        <p>You can read the public aiBXO website and blog without creating an account. Hosting and network providers process request data to deliver and operate these sites. The blog also records aggregate article view counts through its publishing API.</p>
+        <p>We use Google Analytics on the public website and blog to understand visits and improve the reading experience. Google Analytics may use cookies and collect page views, device and browser information, and approximate location. You can limit this through your browser settings or Google&apos;s Analytics opt-out tools. See <a href="https://policies.google.com/privacy">Google&apos;s Privacy Policy</a> for details.</p>
+        <p>If you follow a link to GitHub to send feedback, GitHub handles your use of that service and issues you submit are public. This notice covers the public website and blog. The aiBXO product and admin dashboard have separate sign-in flows.</p>
         <p>For questions about this notice, see our <Link href="/contact">contact page</Link>.</p>
       </>
     ),
