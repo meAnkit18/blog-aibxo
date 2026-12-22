@@ -11,6 +11,7 @@ Use the aiBXO marketing site's monochrome palette, logo, serif headlines, and ge
 ## Articles
 
 Use a focused reading column, with room for code samples and repo screenshots. Show author, publication date, and links to the source repository. Include related articles and clear links back to the archive.
+Generate section links from article H2 and H3 headings. Show them in a sticky left outline on wide screens and a collapsible outline above the article on narrow screens. Keep cover images at most 440px or 48vh tall, and inline images at most 500px or 65vh tall; preserve inline image proportions.
 
 ## Publishing
 

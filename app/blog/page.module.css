@@ -144,7 +144,33 @@
 /* reader */
 .article {
   max-width: 760px;
+  min-width: 0;
+  grid-area: article;
 }
+
+.readerLayout {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 760px);
+  grid-template-areas: "outline article";
+  gap: clamp(28px, 4vw, 68px);
+  align-items: start;
+}
+
+.outline { grid-area: outline; min-width: 0; }
+.desktopOutline { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-top: 4px; }
+.desktopOutline > p, .mobileOutline summary {
+  font: 500 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.outline ol { list-style: none; padding: 0; margin: 16px 0 0; border-left: 1px solid var(--line); }
+.outline li { margin: 0; padding: 5px 0 5px 14px; font-size: 13px; line-height: 1.45; }
+.outline li[data-level="3"] { padding-left: 28px; }
+.outline a { color: var(--ink-2); text-decoration: none; }
+.outline a:hover, .outline a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.topLink { display: inline-block; margin-top: 20px; font-size: 13px; }
+.mobileOutline { display: none; }
 
 .article h1 {
   margin-bottom: 12px;
@@ -164,11 +190,13 @@
   overflow: hidden;
   margin: 0 0 32px;
   background: var(--paper-3);
+  max-height: min(440px, 48vh);
 }
 
 .cover img {
   width: 100%;
-  height: auto;
+  height: min(440px, 48vh);
+  object-fit: cover;
 }
 
 .body {
@@ -183,6 +211,7 @@
   color: var(--ink);
   margin: 1.4em 0 0.5em;
 }
+.body h2, .body h3 { scroll-margin-top: 28px; }
 
 .body h1 { font-size: 32px; }
 .body h2 { font-size: 26px; }
@@ -207,7 +236,7 @@
 }
 .body code { font-family: var(--font-mono); font-size: 0.88em; }
 .body a { text-decoration: underline; text-underline-offset: 4px; }
-.body img { max-width: 100%; border-radius: 12px; margin: 1.4em 0; }
+.body img { display: block; max-width: 100%; width: auto; height: auto; max-height: min(500px, 65vh); object-fit: contain; border-radius: 12px; margin: 1.4em auto; }
 .body hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
 
 .back {
@@ -236,6 +265,16 @@
 
 @media (max-width: 1023px) {
   .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .readerLayout { display: flex; flex-direction: column; gap: 0; }
+  .article { width: 100%; }
+  .outline { order: -1; width: 100%; margin-bottom: 24px; }
+  .desktopOutline { display: none; }
+  .mobileOutline { display: block; border-block: 1px solid var(--line); padding: 12px 0; }
+  .mobileOutline summary { cursor: pointer; }
+  .mobileOutline ol { max-height: 45vh; overflow-y: auto; }
 }
 
 @media (max-width: 640px) {
