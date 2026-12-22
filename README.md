@@ -11,3 +11,10 @@ Article detail fetches are uncached so an archived post stops rendering immediat
 Original full-color cover illustrations for the Skydive articles are stored as optimized WebP files in `public/images/`.
 
 The footer links to About, Contact, Disclaimer, and Privacy. Editorial feedback uses the public repository issue tracker.
+
+Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to the same GA4 `G-...` ID used by the
+marketing site in the Vercel Production environment and redeploy to enable
+Analytics on every blog page. The blog exposes `/robots.txt` and a dynamic
+`/sitemap.xml` for published posts and information pages; submit the sitemap
+in the verified `aibxo.com` Search Console domain property. Analytics and
+Search Console do not guarantee indexing or AdSense approval.
