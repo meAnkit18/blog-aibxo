@@ -42,7 +42,7 @@ export async function getPosts({ page = 1, limit = 9, q = "", tag = "", sort = "
  */
 export async function getPost(slug) {
   const res = await fetch(`${API_BASE}/api/v1/blog/${encodeURIComponent(slug)}`, {
-    next: { revalidate: 60 },
+    cache: 'no-store',
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error("Publishing API unavailable");

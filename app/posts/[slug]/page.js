@@ -5,6 +5,8 @@ import { getPost, formatDate, coverUrl } from "../../lib/blog";
 import { addArticleOutline } from "../../lib/article-outline";
 import styles from "../../blog/page.module.css";
 
+export const dynamic = "force-dynamic";
+
 /** SEO per post — falls back to the excerpt when no seoTitle is set. */
 export async function generateMetadata({ params }) {
   const { slug } = await params;
