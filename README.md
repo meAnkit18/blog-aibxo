@@ -10,7 +10,7 @@ Article pages generate heading anchors and an in-page outline from published H2/
 Article detail fetches are uncached so an archived post stops rendering immediately.
 Original full-color cover illustrations for the Skydive articles are stored as optimized WebP files in `public/images/`.
 
-The footer links to About, Contact, Disclaimer, and Privacy. Editorial feedback uses the public repository issue tracker.
+The blog mirrors the main aiBXO footer in app/SiteFooter.js and its CSS module. Home, Research and Products go to www.aibxo.com. The disclaimer remains at /disclaimer. Editorial feedback uses the public repository issue tracker.
 
 Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to the same GA4 `G-...` ID used by the
 marketing site in the Vercel Production environment and redeploy to enable

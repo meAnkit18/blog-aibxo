@@ -3,6 +3,7 @@ import "./globals.css";
 import Link from "next/link";
 import AibxoMark from "./AibxoMark";
 import "./newsroom.css";
+import SiteFooter from "./SiteFooter";
 import Script from "next/script";
 
 const serif = Newsreader({
@@ -60,21 +61,7 @@ export default function RootLayout({ children }) {
           </div>
         </header>
         {children}
-        <footer className="news-footer">
-          <div className="container news-footer-inner">
-            <Link href="/" className="news-brand" aria-label="aiBXO Blog home">
-              <AibxoMark size={44} />
-              <span>aiBXO</span>
-            </Link>
-            <nav aria-label="Footer navigation">
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
-              <Link href="/disclaimer">Disclaimer</Link>
-              <Link href="/privacy">Privacy</Link>
-              <a href="https://www.aibxo.com">aiBXO Lab</a>
-            </nav>
-          </div>
-        </footer>
+        <SiteFooter />
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
