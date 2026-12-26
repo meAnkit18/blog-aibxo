@@ -3,9 +3,15 @@ import AibxoMark from "./AibxoMark";
 import styles from "./SiteFooter.module.css";
 
 const groups = [
-  { title: "Research", links: [{ label: "Our research", href: "https://www.aibxo.com/research" }, { label: "Research notes", href: "/?tag=research" }] },
-  { title: "Products", links: [{ label: "Our products", href: "https://www.aibxo.com/products" }] },
-  { title: "Blog", links: [{ label: "Latest articles", href: "/" }] },
+  {
+    title: "Explore",
+    links: [
+      { label: "Our research", href: "https://www.aibxo.com/research" },
+      { label: "Research notes", href: "/?tag=research" },
+      { label: "Our products", href: "https://www.aibxo.com/products" },
+      { label: "Latest articles", href: "/" },
+    ],
+  },
   { title: "Company", links: [{ label: "About aiBXO", href: "/about" }, { label: "Contact us", href: "/contact" }] },
   {
     title: "Policies",
@@ -38,12 +44,12 @@ export default function SiteFooter() {
         </div>
         <nav className={styles.groups} aria-label="Footer navigation">
           {groups.map(({ title, links }) => (
-            <details key={title}>
-              <summary>{title}<span aria-hidden="true">⌄</span></summary>
+            <div key={title}>
+              <h2>{title}</h2>
               <ul>
                 {links.map(({ label, href }) => <li key={href}><Link href={href}>{label}</Link></li>)}
               </ul>
-            </details>
+            </div>
           ))}
         </nav>
         <div className={styles.mission}>

@@ -16,6 +16,7 @@ const pages = {
         <p>We publish practical guides for video editors and developers. Our <Link href="/posts/ffmpeg-trim-video-accurately">frame-accurate trimming guide</Link>, for example, shows how to check an edit by counting the frames in the result.</p><h2>How we work</h2><p>We use AI assistance in drafting and testing tutorials. We describe the setup behind measured results so readers can repeat the test and spot differences. For corrections, send the article link and the version of the tool you used.</p>
         <h2>Who publishes this site</h2>
         <p>Ankit Kumar, founder and CEO of aiBXO, publishes this site from India. The aiBXO team works on applied AI, with a focus on tools for editing video and automating repetitive work.</p>
+        <p><a href="https://www.linkedin.com/in/meankit18/">Connect with Ankit Kumar on LinkedIn ↗</a></p>
         <h2>How to reach us</h2>
         <p>Have a result we should check or a question about our work? <Link href="/contact">Contact us</Link> with a link and a short description.</p>
       </>

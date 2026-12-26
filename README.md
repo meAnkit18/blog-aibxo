@@ -22,3 +22,4 @@ Search Console do not guarantee indexing or AdSense approval.
 ## Public information pages
 
 Keep /about, /contact, /privacy, /cookies, /terms, /disclaimer and /dmca accessible through the local footer and sitemap. Update the notices when analytics, advertising or publisher details change. The shared privacy, cookie, terms and copyright pages use www.aibxo.com canonical URLs.
+Show these links directly in the footer. Keep the personal LinkedIn link on About only.
