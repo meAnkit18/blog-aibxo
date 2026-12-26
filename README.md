@@ -18,3 +18,7 @@ Analytics on every blog page. The blog exposes `/robots.txt` and a dynamic
 `/sitemap.xml` for published posts and information pages; submit the sitemap
 in the verified `aibxo.com` Search Console domain property. Analytics and
 Search Console do not guarantee indexing or AdSense approval.
+
+## Public information pages
+
+Keep /about, /contact, /privacy, /cookies, /terms, /disclaimer and /dmca accessible through the local footer and sitemap. Update the notices when analytics, advertising or publisher details change. The shared privacy, cookie, terms and copyright pages use www.aibxo.com canonical URLs.

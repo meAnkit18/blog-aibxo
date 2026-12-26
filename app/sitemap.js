@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
   const origin = "https://blog.aibxo.com";
-  const urls = ["", "/about", "/contact", "/disclaimer", "/privacy"].map((path) => ({ url: origin + path }));
+  const urls = ["", "/about", "/contact", "/disclaimer", "/privacy", "/cookies", "/terms", "/dmca"].map((path) => ({ url: origin + path }));
   for (let page = 1; urls.length < 50000; page += 1) {
     const data = await getPosts({ page, limit: 50 });
     if (!data) throw new Error("Unable to load sitemap posts");

@@ -6,7 +6,17 @@ const groups = [
   { title: "Research", links: [{ label: "Our research", href: "https://www.aibxo.com/research" }, { label: "Research notes", href: "/?tag=research" }] },
   { title: "Products", links: [{ label: "Our products", href: "https://www.aibxo.com/products" }] },
   { title: "Blog", links: [{ label: "Latest articles", href: "/" }] },
-  { title: "Company", links: [{ label: "About aiBXO", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Privacy", href: "/privacy" }] },
+  { title: "Company", links: [{ label: "About aiBXO", href: "/about" }, { label: "Contact us", href: "/contact" }] },
+  {
+    title: "Policies",
+    links: [
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Cookie policy", href: "/cookies" },
+      { label: "Terms of use", href: "/terms" },
+      { label: "Disclaimer", href: "/disclaimer" },
+      { label: "Copyright and DMCA", href: "/dmca" },
+    ],
+  },
 ];
 
 export default function SiteFooter() {
